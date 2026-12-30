@@ -1,0 +1,130 @@
+# -*- coding: utf-8 -*-
+"""发型词库：中国古风发型≥50、古风发饰≥30、全世界发型≥50、配饰≥50（段落式双语）。"""
+from common import combo_plain, COLORS_ZH, DECOR_ZH, TAIL_ZH
+
+GU_FAXING = [
+    ("垂鬟分肖髻", "hanging double-coiled bun"), ("双环望仙髻", "double-ring immortal bun"),
+    ("飞天髻", "flying-apron bun"), ("半翻髻", "half-flipped bun"), ("反绾髻", "reverse-wrapped bun"),
+    ("倾髻", "tilted bun"), ("双丫髻", "double-loop bun"), ("垂挂髻", "hanging tassel bun"),
+    ("偏分髻", "side-parted bun"), ("中分高髻", "center-parted tall bun"), ("灵蛇髻", "snake-coiled bun"),
+    ("螺髻", "spiral bun"), ("云髻", "cloud bun"), ("品字髻", "triangular bun"), ("元宝髻", "ingot bun"),
+    ("田螺髻", "snail-shell bun"), ("回髻", "looped bun"), ("交叉髻", "crossed bun"),
+    ("盘桓髻", "coiling bun"), ("倭堕髻", "wo-duo sloped bun"), ("坠马髻", "falling-horse bun"),
+    ("朝天髻", "upturned bun"), ("同心髻", "concentric bun"), ("三角髻", "triangle bun"),
+    ("四边髻", "four-sided bun"), ("长鬏", "long topknot"), ("短鬏", "short topknot"),
+    ("垂肩长鬏", "shoulder-length topknot"), ("单环髻", "single-ring bun"), ("双髻垂辫", "twin buns with braids"),
+    ("辫盘髻", "braided-coil bun"), ("半盘半垂", "half-coiled, half-loose"), ("全垂披发", "fully loose hair"),
+    ("高马尾", "high ponytail"), ("低马尾", "low ponytail"), ("侧马尾", "side ponytail"),
+    ("盘发挽髻", "swept-up bun"), ("道髻", "Taoist topknot"), ("僧髻圆顶", "toned-crown monk head"),
+    ("侠女高束", "high warrior tie"), ("宫女王额髻", "palace-queen forehead bun"),
+    ("丫鬟双垂鬟", "maiden twin hanging loops"), ("垂练髻", "hanging-chain bun"), ("交颈髻", "crossed-neck bun"),
+    ("分心髻", "parted-heart bun"), ("解髻松挽", "loosely gathered half-bun"), ("高髻垂尾", "tall bun with trailing tail"),
+    ("双鬟对髻", "symmetric twin buns"), ("小鬏束顶", "small top-knot"), ("散发微卷", "loose slight waves"),
+    ("垂辫单辫", "single long braid"), ("垂辫双辫", "twin long braids"), ("鱼骨辫盘髻", "fishtail braid bun"),
+    ("蜈蚣辫垂落", "waterfall braid"), ("蝎辫贴头", "scorpion braid"), ("盘辫冠式", "braided crown"),
+    ("前额垂珠帘发", "beaded fringe over the forehead"), ("两鬓垂丝", "sideburn strands"),
+    ("刘海齐眉", "brow-length bangs"), ("斜刘海", "side-swept bangs"), ("高髻露额", "tall bun, open forehead"),
+]
+
+GU_FASHI = [
+    ("步摇", "buyao dangling hairpin"), ("金步摇", "gold buyao"), ("玉步摇", "jade buyao"),
+    ("簪", "hairpin"), ("玉簪", "jade hairpin"), ("金簪", "gold hairpin"), ("银簪", "silver hairpin"),
+    ("木簪", "wooden hairpin"), ("骨簪", "bone hairpin"), ("发冠", "hair crown"),
+    ("小冠", "small crown"), ("束发金冠", "gold hair-binding crown"), ("抹额", "forehead band"),
+    ("珠抹额", "beaded forehead band"), ("额饰花钿", "forehead flower mark"), ("花钿", "huadian flower ornament"),
+    ("鬓边花", "side-flower"), ("绢花", "silk flower"), ("绒花", "velvet flower"),
+    ("珠花", "beaded flower"), ("串珠垂穗", "beaded dangling tassel"), ("流苏耳侧坠", "tassel drop at the ear side"),
+    ("发钗", "hair fork"), ("双股钗", "two-pronged fork"), ("凤钗", "phoenix fork"),
+    ("步摇垂珠", "dangling pearl buyao"), ("垂链发饰", "chain hair ornament"), ("发扣", "hair clasp"),
+    ("发箍", "hair band"), ("珠箍", "beaded band"), ("绢布包头", "silk head wrap"),
+    ("纱质头巾", "gauze headscarf"), ("披帛搭肩垂发", "shawl over shoulder and hair"),
+    ("发绳束辫", "cord-tied braid"), ("发圈盘髻", "ring-fixed bun"), ("蝴蝶结发饰", "bow hair ornament"),
+    ("羽毛发饰", "feather ornament"), ("玉佩垂发侧", "jade pendant at the hair side"),
+    ("香囊垂发", "sachet hanging from hair"), ("发上珠翠", "pearls and kingfisher-feather bits in hair"),
+    ("发上绒球", "pom-pom on hair"), ("发侧小铃", "small bell at the hair side"),
+    ("垂珠帘额饰", "beaded curtain over forehead"), ("双鬓贴翠", "kingfisher-blue bits at temples"),
+    ("发上绣花片", "embroidered plate on hair"), ("发上小玉坠", "small jade drop in hair"),
+    ("发上缠丝", "silk thread wound on hair"), ("发上垂穗结", "tassel knot in hair"),
+    ("发顶花环", "flower wreath on crown"), ("发侧垂练", "chain strand at hair side"),
+    ("发上银梳插片", "silver comb pick in hair"), ("发上玉插", "jade pick in hair"),
+    ("发上双垂耳坠式", "ear-drop style twin dangles in hair"), ("发后垂链", "chain trailing behind hair"),
+    ("发上小冠加簪", "small crown plus hairpin"), ("发上包巾加珠", "head wrap with beads"),
+    ("发上绒球双对", "paired pom-poms on hair"), ("发上结绳单结", "single cord knot on hair"),
+    ("发上缠花", "wrapped-flower ornament on hair"), ("发上珠串单串", "single bead strand on hair"),
+    ("发上垂花坠", "flower drop hanging from hair"), ("发上双蝶", "paired butterflies on hair"),
+    ("发上垂穗流苏", "tassel fringe in hair"), ("发上玉花片", "jade flower plate on hair"),
+]
+
+WORLD_HAIR = [
+    ("齐肩波波头", "shoulder-length bob"), ("长直发", "long straight hair"), ("大波浪", "loose waves"),
+    ("小卷羊毛卷", "tight perm curls"), ("法式慵懒卷", "French lazy curls"), ("罗马卷", "Roman curls"),
+    ("玉米须卷", "crimped waves"), ("水波纹", "water-wave curls"), ("公主切", "hime cut"),
+    ("超短发", "crop cut"), ("精灵短发", "pixie cut"), ("男孩感短发", "boyish short cut"),
+    ("层次长发", "layered long hair"), ("内扣波波", "inward-curl bob"), ("外翻波波", "outward-flick bob"),
+    ("齐刘海长直", "blunt bangs with long straight"), ("空气刘海", "see-through bangs"),
+    ("斜刘海", "side bangs"), ("八字刘海", "curtain bangs"), ("无刘海高扎", "no bangs, high tie"),
+    ("半扎半垂", "half-up half-down"), ("全扎马尾", "full ponytail"), ("丸子头", "bun"),
+    ("低丸子", "low bun"), ("双丸子", "twin buns"), ("麻花辫单辫", "single braid"),
+    ("双麻花辫", "twin braids"), ("鱼骨辫", "fishtail braid"), ("蜈蚣辫", "waterfall braid"),
+    ("盘辫", "braided wrap"), ("辫子盘于头顶", "braid wound on crown"), ("披发中分", "center-parted loose"),
+    ("披发侧分", "side-parted loose"), ("湿发感贴头皮", "wet-look scalp-hugging"),
+    ("蓬松爆炸", "voluminous afro"), ("自然卷", "natural curls"), ("细辫多辫", "many thin braids"),
+    ("脏辫", "dreadlocks"), ("发髻插梳", "bun with comb"), ("发髻包巾", "bun with wrap"),
+    ("修女包巾", "nun headwrap"), ("头巾包头", "headscarf wrap"), ("头纱", "veil"),
+    ("面纱", "face veil"), ("帽下露发", "hair showing under a hat"), ("帽檐压发", "brim-pressed hair"),
+    ("辫子垂胸前", "braid over the chest"), ("辫子垂背后", "braid down the back"),
+    ("双辫垂肩", "twin braids on shoulders"), ("发尾内卷", "inward-curl ends"), ("发尾外翘", "outward-flick ends"),
+    ("高颅顶蓬松", "high-crown volume"), ("贴头皮直发", "flat straight against the scalp"),
+    ("刘海卷筒", "rolled bangs"), ("发侧单辫", "single side braid"), ("发上丝巾包头", "silk scarf head wrap"),
+    ("发上发夹侧扣", "side hair clip"), ("发上发圈束马尾", "ponytail with a hair tie"),
+    ("发顶分缝清晰", "crisp center part"), ("发上微乱", "messy hair"),
+]
+
+WORLD_ACC = [
+    ("发夹", "hair clips"), ("一字夹", "bobby pins"), ("弹簧夹", "spring clip"), ("抓夹", "claw clip"),
+    ("发卡金属", "metal hair band"), ("发箍布质", "cloth headband"), ("发箍珠串", "beaded headband"),
+    ("发圈", "hair tie"), ("发绳", "hair cord"), ("发带丝质", "silk ribbon in hair"),
+    ("发饰蝴蝶", "butterfly ornament"), ("发饰花朵单朵", "single flower ornament"),
+    ("发饰花朵多朵", "clustered flowers"), ("发饰珍珠串", "pearl strand"), ("发饰垂坠", "dangling hair drop"),
+    ("发饰链条", "chain ornament"), ("发饰羽毛单羽", "single feather"), ("发饰羽毛双羽", "paired feathers"),
+    ("发饰绒球", "pom-pom"), ("发饰铃铛", "small bell"), ("发饰玉坠", "jade drop"),
+    ("发饰银片", "silver plate"), ("发饰花环", "flower wreath"), ("发饰皇冠", "tiara"),
+    ("发饰小冠", "small crown"), ("发饰抹额", "forehead band"), ("发饰额链", "forehead chain"),
+    ("发饰鬓侧花", "flower at the temple"), ("发饰后垂链", "chain behind the hair"),
+    ("发饰顶珠", "top bead"), ("发饰结绳", "cord knot"), ("发饰绸带双结", "double silk bow"),
+    ("发饰绒花大朵", "large velvet flower"), ("发饰绢花小朵", "small silk flower"),
+    ("发饰珠花对偶", "paired beaded flowers"), ("发饰金属几何", "geometric metal piece"),
+    ("发饰流苏长穗", "long tassel"), ("发饰流苏短穗", "short tassel"), ("发饰链条双股", "double strand chain"),
+    ("发饰盘扣结", "frog-knot ornament"), ("发饰玉牌", "jade plaque"), ("发饰珐琅片", "enamel piece"),
+    ("发饰贝壳", "shell ornament"), ("发饰星形", "star ornament"), ("发饰月牙", "crescent ornament"),
+    ("发饰蝴蝶结", "bow"), ("发饰丝带垂", "trailing ribbon"), ("发饰网纱包头", "tulle head wrap"),
+    ("发饰针织帽", "knit beanie"), ("发饰贝雷帽", "beret"), ("发饰草帽", "straw hat"),
+    ("发饰礼帽", "formal hat"), ("发饰帽檐珠帘", "beaded curtain on a brim"),
+    ("发饰面纱垂", "hanging face veil"), ("发饰头纱长拖", "long trailing veil"),
+    ("发饰冠上加冠", "crown over crown"), ("发饰双环", "double rings"),
+    ("发饰单环", "single ring"), ("发饰顶链垂额", "chain from crown to forehead"),
+    ("发饰耳侧坠链", "chain drop at the ear side"), ("发饰后脑垂穗", "tassel at the back of the head"),
+    ("发饰绒球双对", "paired pom-poms"), ("发饰结穗单穗", "single knot tassel"),
+]
+
+def gen_all():
+    assert len(GU_FAXING) >= 50, len(GU_FAXING)
+    assert len(GU_FASHI) >= 30, len(GU_FASHI)
+    assert len(WORLD_HAIR) >= 50, len(WORLD_HAIR)
+    assert len(WORLD_ACC) >= 50, len(WORLD_ACC)
+    return {
+        "发型选项": {
+            "中国古风发型（≥50）": combo_plain(GU_FAXING, len(GU_FAXING),
+                "发型为{name}：发丝走向、分缝与盘绕结构交代清楚，发量与长度比例真实，光照下发丝边缘形成清晰的高光边，整体{mood}，{tail}。发丝与面部轮廓的关系明确，{c}色温下质感统一。",
+                "The hair is a {name_en}: strand direction, parting and coiling structure are fully stated, hair volume and length read realistically, strand edges catch a clear rim highlight, overall {mood}, {tail}. The relationship between hair and facial contour is explicit, texture unified under {c} light."),
+            "中国古风发饰（≥30）": combo_plain(GU_FASHI, len(GU_FASHI),
+                "发饰为{name}：佩戴位置明确（发顶、鬓侧或后脑），材质在光下呈现自身的反光特征，与发丝接触点交代清楚，垂坠或固定形态稳定，整体{mood}，细节纤毫毕现。色彩以{c}为主调，构图紧凑。",
+                "The hair ornament is a {name_en}: worn position is explicit (crown, temple or back of head), the material shows its own reflective character in light, contact points with the hair stated clearly, the hanging or fixed form stable, overall {mood}, detail rendered in fine clarity, color dominated by {c}, framing tight."),
+            "全世界发型（≥50）": combo_plain(WORLD_HAIR, len(WORLD_HAIR),
+                "发型为{name}：整体轮廓、长度与分缝清楚，发丝的蓬松度与垂坠感按发型特性呈现，发尾走向可辨，光照下明暗分布自然，整体{mood}，{tail}。与面部、肩线的比例关系真实，呈{c}的整体观感。",
+                "The hairstyle is a {name_en}: overall silhouette, length and parting are clear, volume and drape follow the style's own logic, hair-end direction readable, tonal distribution natural under light, overall {mood}, {tail}. Proportion against face and shoulder line is realistic, giving an overall {c} impression."),
+            "全世界发饰与配饰（≥50）": combo_plain(WORLD_ACC, len(WORLD_ACC),
+                "配饰为{name}：在发部的固定方式与位置交代清楚，材质、大小与反光特征明确，与发丝、面部或帽饰形成层次关系，{mood}。细节处可见结构转折与光影过渡，整体呈{c}的色调倾向。",
+                "The accessory is a {name_en}: how it is fixed on the hair and where it sits are stated, material, size and reflectivity explicit, forming a layered relationship with hair, face or headwear, {mood}. Structural turns and light transitions are visible in the details, with an overall {c} tonal tendency."),
+        }
+    }

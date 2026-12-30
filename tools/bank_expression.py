@@ -1,0 +1,68 @@
+# -*- coding: utf-8 -*-
+"""表情词库：人类常见表情（≥90种），段落式双语，纪实/摄影口径。"""
+from common import combo_plain
+
+EXPRESSIONS = [
+    ("微笑", "a slight smile"), ("大笑", "a broad laugh"), ("浅笑", "a faint smile"),
+    ("抿嘴笑", "a closed-mouth smile"), ("露齿笑", "a toothy smile"), ("假笑", "a forced smile"),
+    ("苦笑", "a wry smile"), ("狞笑", "a grimacing grin"), ("坏笑", "a sly grin"),
+    ("傻笑", "a goofy grin"), ("狂笑", "a wild laugh"), ("冷笑", "a cold smirk"),
+    ("讥笑", "a mocking smirk"), ("嘲笑", "a derisive laugh"), ("惨笑", "a grim smile"),
+    ("笑而不语", "smiling without speaking"), ("甜笑", "a sweet smile"), ("腼腆的笑", "a shy smile"),
+    ("平静的表情", "a calm expression"), ("冷淡", "a cold look"), ("木然", "a blank expression"),
+    ("茫然", "a dazed look"), ("困惑", "a puzzled look"), ("疑惑", "a questioning look"),
+    ("震惊", "a shocked expression"), ("惊愕", "a stunned expression"), ("惊恐", "a terrified expression"),
+    ("恐惧", "a fearful expression"), ("害怕", "a frightened look"), ("慌张", "a flustered look"),
+    ("紧张", "a tense expression"), ("焦虑", "an anxious expression"), ("担忧", "a worried look"),
+    ("悲伤", "a sad expression"), ("哀伤", "a mournful look"), ("悲痛", "a grief-stricken face"),
+    ("绝望", "a despairing expression"), ("沮丧", "a dejected look"), ("失落", "a crestfallen look"),
+    ("委屈", "a aggrieved look"), ("难过", "a downcast expression"), ("哭泣", "crying"),
+    ("流泪", "tears falling"), ("落泪", "tears welling up"), ("嚎啕", "wailing"),
+    ("抽泣", "sobbing"), ("呜咽", "choked weeping"), ("喜极而泣", "tears of joy"),
+    ("感动", "a moved expression"), ("感激", "a grateful look"), ("欣慰", "a relieved smile"),
+    ("满足", "a contented look"), ("得意", "a smug look"), ("骄傲", "a proud expression"),
+    ("自信", "a confident expression"), ("傲慢", "an arrogant look"), ("轻视", "a disdainful look"),
+    ("不屑", "a contemptuous look"), ("蔑视", "a scornful expression"), ("嫉妒", "an envious look"),
+    ("羡慕", "an admiring envious look"), ("向往", "a wistful look"), ("期待", "an expectant look"),
+    ("希望", "a hopeful expression"), ("兴奋", "an excited expression"), ("激动", "an agitated expression"),
+    ("狂喜", "an ecstatic expression"), ("惊喜", "a pleasantly surprised look"),
+    ("害羞", "a blushing shyness"), ("不好意思", "an embarrassed look"), ("局促", "an uneasy look"),
+    ("尴尬", "an awkward expression"), ("羞愧", "an ashamed look"), ("内疚", "a guilty expression"),
+    ("自责", "a self-reproachful look"), ("悔恨", "a remorseful look"), ("后悔", "a regretful expression"),
+    ("愤怒", "an angry expression"), ("暴怒", "a furious expression"), ("恼怒", "an irritated look"),
+    ("气愤", "an indignant look"), ("不满", "a dissatisfied look"), ("抱怨", "a complaining expression"),
+    ("怨恨", "a resentful look"), ("仇视", "a hostile look"), ("敌意", "a hostile expression"),
+    ("警惕", "a wary look"), ("戒备", "a guarded expression"), ("怀疑", "a suspicious look"),
+    ("猜疑", "a distrustful expression"), ("无聊", "a bored expression"), ("厌倦", "a jaded look"),
+    ("疲倦", "a tired expression"), ("困倦", "a sleepy look"), ("慵懒", "a languid expression"),
+    ("懈怠", "a slack expression"), ("放松", "a relaxed face"), ("惬意", "a comfortable look"),
+    ("舒适", "an at-ease expression"), ("安心", "a reassured look"), ("平静", "a serene expression"),
+    ("安宁", "a peaceful expression"), ("淡然", "an indifferent look"), ("超脱", "a detached look"),
+    ("孤傲", "a aloof expression"), ("高冷", "a cool distant look"), ("傲娇", "a tsundere look"),
+    ("撒娇", "a coquettish look"), ("嗔怪", "a playful scolding look"), ("埋怨", "a peevish look"),
+    ("亲昵", "an affectionate look"), ("依恋", "a clinging affectionate look"), ("深情", "a devoted gaze"),
+    ("爱意", "a loving expression"), ("迷恋", "an infatuated look"), ("心动", "a moved-by-attraction look"),
+    ("悸动", "a fluttering expression"), ("忐忑", "an apprehensive look"), ("七上八下", "an unsettled look"),
+    ("若有所思", "a pensive expression"), ("出神", "a reverie look"), ("走神", "a distracted look"),
+    ("专注", "a focused expression"), ("认真", "a earnest expression"), ("凝望", "a fixed gaze"),
+    ("直视", "a direct stare"), ("躲闪", "an evasive gaze"), ("回避", "an avoiding look"),
+    ("放空", "an empty gaze"), ("发呆", "a vacant stare"),
+    ("撒娇式撅嘴", "a pouted look"), ("咬唇", "a lip-biting expression"), ("挑眉", "a raised-brow look"),
+    ("眨眼", "a wink"), ("单眼挑眉", "a single raised brow"), ("皱鼻", "a nose-wrinkled look"),
+    ("撇嘴", "a turned-down mouth"), ("歪头浅笑", "a head-tilted faint smile"),
+    ("仰头大笑", "a head-back laugh"), ("掩面而笑", "a face-covered laugh"), ("掩面哭泣", "a face-covered cry"),
+    ("泪眼朦胧", "a misty teary-eyed look"), ("眼含笑意", "eyes carrying a smile"),
+    ("眼含泪光", "eyes welling with light"), ("眼神空洞", "a hollow gaze"), ("眼神锋利", "a sharp gaze"),
+    ("眼神温柔", "a gentle gaze"), ("眼神躲闪", "a darting gaze"), ("眼神坚定", "a resolute gaze"),
+    ("眼神涣散", "an unfocused gaze"), ("眼神居高临下", "a looking-down gaze"),
+    ("眼神无辜", "an innocent gaze"), ("眼神挑衅", "a provocative gaze"), ("眼神诱惑", "a seductive gaze"),
+    ("眼神哀求", "a pleading gaze"), ("眼神恳切", "an earnest gaze"), ("眼神冷淡", "a frosty gaze"),
+]
+
+def gen_all():
+    n = len(EXPRESSIONS)
+    assert n >= 90, f"expressions {n} < 90"
+    entries = combo_plain(EXPRESSIONS, n,
+        "人物表情为{name}：眉、眼、嘴与面部肌肉的对应状态交代清楚——眉形随情绪收展，眼神有明确的方向与焦点，嘴角的弧度与呼吸的节奏一致，面部在侧光下形成明暗分明的情绪层次，整体{mood}。皮肤的细微起伏、眼睑的张合与下颌的松紧都按此表情真实呈现，细节纤毫毕现。",
+        "The subject's expression is a {name_en}: brow, eye, mouth and facial muscles are stated in corresponding states — the brow draws or spreads with the feeling, the gaze has a clear direction and focus, the curve of the mouth matches the breathing, the face forms an emotional tonal layer under side light, overall {mood}. Fine skin relief, eyelid tension and jaw looseness are rendered truthfully to this expression, every detail legible.")
+    return {"表情选项": {"表情（≥90种）": entries}}
